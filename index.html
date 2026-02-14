@@ -1,386 +1,380 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>PIPEBENCH | V8d</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIPEBENCH | V8d</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: #333;
-        }
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#333;
+}
 
-        .container {
-            max-width: 800px;
-            margin: 60px auto;
-            background: white;
-            border-radius: 15px;
-            padding: 40px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
+.container{
+    max-width:800px;
+    margin:60px auto;
+    background:white;
+    border-radius:15px;
+    padding:40px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
 
-        h1 { text-align: center; }
-        .subtitle { text-align: center; color: gray; margin-bottom: 30px; }
+label{display:block;margin-top:15px;}
 
-        label { display: block; margin-top: 15px; }
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
 
-        input, select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-        }
+button{
+    margin-top:25px;
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    background:#2c5364;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
 
-        button {
-            margin-top: 25px;
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: none;
-            background: #2c5364;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
+button:hover{background:#1e3c50;}
 
-        button:hover { background: #1e3c50; }
-	
-	button:disabled {
- 	   background: #b0b8c1;
-	    cursor: not-allowed;
-	}
+button:disabled{
+    background:#b0b8c1;
+    cursor:not-allowed;
+}
 
-        .result-box {
-            margin-top: 30px;
-            padding: 20px;
-            border-radius: 10px;
-            background: #f4f8fb;
-            text-align: center;
-        }
+.result-box{
+    margin-top:30px;
+    padding:20px;
+    border-radius:10px;
+    background:#f4f8fb;
+    text-align:center;
+}
 
-        .duration {
-            font-size: 28px;
-            font-weight: bold;
-            color: #2c5364;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 40px;
-            font-size: 12px;
-            color: gray;
-        }
-    </style>
+.footer{
+    text-align:center;
+    margin-top:40px;
+    font-size:12px;
+    color:gray;
+}
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
+<!-- HEADER -->
 <div style="
-    background:#eef3f8;
-    padding:28px 20px 22px 20px;
-    margin:-40px -40px 30px -40px;
-    border-top-left-radius:15px;
-    border-top-right-radius:15px;
-    border-bottom:1px solid #d8e0e8;
-    text-align:center;
+background:#eef3f8;
+padding:28px 20px 22px 20px;
+margin:-40px -40px 30px -40px;
+border-top-left-radius:15px;
+border-top-right-radius:15px;
+border-bottom:1px solid #d8e0e8;
+text-align:center;
 ">
 
-    <h1 style="
-        letter-spacing:3px;
-        font-size:36px;
-        margin:0;
-        font-weight:700;
-        color:#1e3c50;
-    ">
-        PIPEBENCH
-    </h1>
+<h1 style="
+letter-spacing:3px;
+font-size:36px;
+margin:0;
+font-weight:700;
+color:#1e3c50;">
+PIPEBENCH
+</h1>
 
-    <div style="
-        font-size:16px;
-        font-weight:500;
-        margin-top:6px;
-        color:#2c5364;
-    ">
-        Piping Project Duration Benchmark
-    </div>
+<div style="font-size:16px;font-weight:500;margin-top:6px;color:#2c5364;">
+Piping Project Duration Benchmark
+</div>
 
-    <div style="
-        font-size:12px;
-        margin-top:4px;
-        color:#6c757d;
-    ">
-        Model V8d | Historical Data-Based Estimation
-    </div>
+<div style="font-size:12px;margin-top:4px;color:#6c757d;">
+Model V8d | Historical Data-Based Estimation
+</div>
 
 </div>
 
+<!-- INPUTS -->
 
 <label>Pipeline Length (m)</label>
 <input type="number" id="length" oninput="validateLength()">
 <small style="color:gray;">Valid range: 230 – 10,700 m</small>
-<div id="lengthError" style="color:#DC3545; font-size:12px; display:none;">
-    Input is outside the valid model range.
+<div id="lengthError" style="color:#DC3545;font-size:12px;display:none;">
+Input is outside the valid model range.
 </div>
 
 <label>Pipeline Diameter (inch)</label>
 <input type="number" id="diameter" oninput="validateDiameter()">
 <small style="color:gray;">Valid range: 12 – 48 inch</small>
-<div id="diameterError" style="color:#DC3545; font-size:12px; display:none;">
-    Input is outside the valid model range.
+<div id="diameterError" style="color:#DC3545;font-size:12px;display:none;">
+Input is outside the valid model range.
 </div>
-
 
 <label>Scope</label>
 <select id="scope">
-    <option value="1">Construction Only (CO)</option>
-    <option value="1.1526">Procurement & Construction (PC)</option>
-    <option value="1.5">Engineering, Procurement, Construction (EPCC)</option>
+<option value="1">Construction Only (CO)</option>
+<option value="1.1526">Procurement & Construction (PC)</option>
+<option value="1.5">Engineering, Procurement, Construction (EPCC)</option>
 </select>
 
 <label>Area</label>
 <select id="area">
-    <option value="1">Ulubelu (UBL)</option>
-    <option value="0.7">Karaha (KRH)</option>
-    <option value="1.65">Kamojang (KMJ)</option>
-    <option value="1.7026">Lumut Balai (LMB)</option>
+<option value="1">Ulubelu (UBL)</option>
+<option value="0.7">Karaha (KRH)</option>
+<option value="1.65">Kamojang (KMJ)</option>
+<option value="1.7026">Lumut Balai (LMB)</option>
 </select>
 
-<label>Shift (1–3)</label>
-<input type="number" id="shift">
+<label>Shift</label>
+<select id="shift" onchange="updateEvaluateButtonState()">
+<option value="">Select Shift</option>
+<option value="1">1 Shift</option>
+<option value="2">2 Shifts</option>
+<option value="3">3 Shifts</option>
+</select>
 
-<label>Topography (0 = Flat, 1 = Extreme)</label>
-<input type="number" id="topography">
+<label>Topography</label>
+<select id="topography" onchange="updateEvaluateButtonState()">
+<option value="">Select Topography</option>
+<option value="0">Landai</option>
+<option value="1">Extreme</option>
+</select>
 
-<button id="calculateBtn" onclick="calculate()">
-    Calculate Benchmark Duration
+<button id="calculateBtn" onclick="calculate()" disabled>
+Calculate Benchmark Duration
 </button>
 
+<!-- RESULT BOX -->
+
 <div class="result-box" id="resultBox" style="display:none;">
-    <div class="duration" id="p50Duration"></div>
-    <div id="p80Duration"></div>
-    <div id="p90Duration"></div>
 
-    <hr style="margin:20px 0;">
+<div id="p50Days" style="font-size:32px;font-weight:700;color:#2c5364;"></div>
+<div id="p50Months" style="font-size:14px;color:#6c757d;margin-top:4px;"></div>
 
-    <label>Actual Execution Duration (days)</label>
-    <input type="number" id="actualDuration">
+<div id="p80Duration" style="font-size:14px;margin-top:10px;"></div>
+<div id="p90Duration" style="font-size:14px;"></div>
 
-    <button onclick="evaluatePerformance()">Evaluate Performance</button>
+<hr style="margin:20px 0;">
 
-    <div id="evaluation" style="margin-top:15px; font-weight:bold;"></div>
+<label>Actual Execution Duration (days)</label>
+<input type="number" id="actualDuration" oninput="updateEvaluateButtonState()">
 
-<div id="performanceScale" style="margin-top:25px; display:none;">
-    <div style="position:relative; height:20px; border-radius:10px; overflow:hidden;">
+<button id="evaluateBtn" onclick="evaluatePerformance()" disabled>
+Evaluate Performance
+</button>
 
-        <div id="blueBar" style="position:absolute; left:0%; height:100%; background:#007BFF;"></div>
-	<div id="greenBar" style="position:absolute; height:100%; background:#28A745;"></div>
-	<div id="redBar" style="position:absolute; height:100%; background:#DC3545;"></div>
+<div id="evaluation" style="margin-top:15px;font-weight:bold;"></div>
 
-
-        <div id="indicator"
-     style="position:absolute; top:0px; width:4px; height:20px; background:black;">
+<div id="performanceScale" style="margin-top:25px;display:none;">
+<div style="position:relative;height:20px;border-radius:10px;overflow:hidden;">
+<div id="blueBar" style="position:absolute;left:0%;height:100%;background:#007BFF;"></div>
+<div id="greenBar" style="position:absolute;height:100%;background:#28A745;"></div>
+<div id="redBar" style="position:absolute;height:100%;background:#DC3545;"></div>
+<div id="indicator" style="position:absolute;width:4px;height:20px;background:black;"></div>
 </div>
-
-    </div>
-
-<div style="display:flex; justify-content:space-between; font-size:12px; margin-top:6px; padding:0 5px;">
-    <span style="color:#007BFF;">Faster</span>
-    <span style="color:#28A745;">Within</span>
-    <span style="color:#DC3545;">Slower</span>
+<div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px;padding:0 5px;">
+<span style="color:#007BFF;">Faster</span>
+<span style="color:#28A745;">Within</span>
+<span style="color:#DC3545;">Slower</span>
 </div>
-
 </div>
 
 </div>
 
 <div class="footer">
-KKW Internal Benchmark Tool | Developed Using Historical Project Modelling
-</div>
+    <div>
+        PT PGE Internal Benchmark Tool | Developed Using Historical Project Modelling
+    </div>
 
+    <div style="margin-top:6px; font-size:11px; color:#6c757d;">
+        Developed by Prama A. [Maintenance Area Ulubelu]
+    </div>
 </div>
 
 <script>
 
-// MODEL PARAMETERS
-const T0 = 66.0372;
-const bw = 0.1;
-const b_topo = 0.4402;
-const b_shift = -0.2719;
+// MODEL
+const T0=66.0372;
+const bw=0.1;
+const b_topo=0.4402;
+const b_shift=-0.2719;
 
-// EXECUTION RATIO PERCENTILES
-const P20_RATIO = 0.887;
-const P80_RATIO = 1.098;
-const P90_RATIO = 1.16;
+const P20_RATIO=0.887;
+const P80_RATIO=1.098;
+const P90_RATIO=1.16;
 
-let baseDuration = null;
+let baseDuration=null;
 
-function calculate() {
+function calculate(){
 
-    let L = Number(document.getElementById("length").value);
-    let D = Number(document.getElementById("diameter").value);
-    let scope = Number(document.getElementById("scope").value);
-    let area = Number(document.getElementById("area").value);
-    let shift = Number(document.getElementById("shift").value);
-    let topo = Number(document.getElementById("topography").value);
+    const L = Number(document.getElementById("length").value);
+    const D = Number(document.getElementById("diameter").value);
+    const scopeVal = Number(document.getElementById("scope").value);
+    const areaVal = Number(document.getElementById("area").value);
+    const shiftVal = document.getElementById("shift").value;
+    const topoVal = document.getElementById("topography").value;
 
-    if (!L || !D || shift === "" || topo === "") {
-        alert("Please complete all inputs.");
+    if (shiftVal === "" || topoVal === "") {
+        alert("Please select Shift and Topography.");
         return;
     }
 
-    let workload = L * D;
-    let scaleFactor = Math.pow(workload, bw);
-    let exponential = Math.exp(b_shift * shift + b_topo * topo);
+    const shiftNum = Number(shiftVal);
+    const topoNum = Number(topoVal);
 
-    baseDuration = T0 * scaleFactor * scope * area * exponential;
+    const workload = L * D;
+    const scaleFactor = Math.pow(workload, bw);
+    const exponential = Math.exp(b_shift * shiftNum + b_topo * topoNum);
 
-    let p80Duration = baseDuration * P80_RATIO;
-    let p90Duration = baseDuration * P90_RATIO;
+    baseDuration = T0 * scaleFactor * scopeVal * areaVal * exponential;
+
+    const p80Val = baseDuration * P80_RATIO;
+    const p90Val = baseDuration * P90_RATIO;
+
+    document.getElementById("p50Days").innerHTML =
+        baseDuration.toFixed(1) + " Days";
+
+    document.getElementById("p50Months").innerHTML =
+        "(" + (baseDuration/30).toFixed(1) + " Months)";
+
+    document.getElementById("p80Duration").innerHTML =
+        "P80 Duration: " + p80Val.toFixed(1) +
+        " Days (" + (p80Val/30).toFixed(1) + " Months)";
+
+    document.getElementById("p90Duration").innerHTML =
+        "P90 Duration: " + p90Val.toFixed(1) +
+        " Days (" + (p90Val/30).toFixed(1) + " Months)";
 
     document.getElementById("resultBox").style.display = "block";
 
-	// Convert to months (days / 30)
-	let p50Months = baseDuration / 30;
-	let p80Months = p80Duration / 30;
-	let p90Months = p90Duration / 30;
+    updateEvaluateButtonState();
+}
 
-	// Display with 1 decimal
-	document.getElementById("p50Duration").innerHTML =
-  	  baseDuration.toFixed(1) + " Days (" +
-  	  p50Months.toFixed(1) + " Months)";
+function evaluatePerformance(){
 
-	document.getElementById("p80Duration").innerHTML =
-   	 "P80 Duration: " +
-   	 p80Duration.toFixed(1) + " Days (" +
-   	 p80Months.toFixed(1) + " Months)";
+const actual=Number(actualDuration.value);
 
-	document.getElementById("p90Duration").innerHTML =
-   	 "P90 Duration: " +
-  	 p90Duration.toFixed(1) + " Days (" +
-   	 p90Months.toFixed(1) + " Months)";
-	}
+if(actual<=0){
+alert("Actual Execution Duration must be greater than 0.");
+return;
+}
 
-function evaluatePerformance() {
+const ratio=actual/baseDuration;
 
-    if (baseDuration === null) {
-        alert("Please calculate the benchmark first.");
-        return;
-    }
+let status,color;
 
-    let actual = Number(document.getElementById("actualDuration").value);
+if(ratio<P20_RATIO){status="Faster than Benchmark";color="#007BFF";}
+else if(ratio>P90_RATIO){status="Slower than Benchmark";color="#DC3545";}
+else{status="Within Benchmark Range";color="#28A745";}
 
-    if (!actual) {
-        alert("Please enter Actual Execution Duration.");
-        return;
-    }
+evaluation.innerHTML="Execution Ratio: <b>"+ratio.toFixed(3)+"</b><br>Status: <b style='color:"+color+"'>"+status+"</b>";
 
-    let ratio = actual / baseDuration;
+updatePerformanceScale(ratio);
+}
 
-    let status = "";
-    let color = "";
+function updatePerformanceScale(ratio){
 
-    if (ratio < P20_RATIO) {
-        status = "Faster than Benchmark";
-        color = "#007BFF";
-    }
-    else if (ratio > P90_RATIO) {
-        status = "Slower than Benchmark";
-        color = "#DC3545";
-    }
-    else {
-        status = "Within Benchmark Range";
-        color = "#28A745";
-    }
+const min=0.8,max=1.2;
 
-    document.getElementById("evaluation").innerHTML =
-        "Execution Ratio: <b>" + ratio.toFixed(3) + "</b>" +
-        "<br>Status: <b style='color:" + color + "'>" + status + "</b>";
+const p20=((P20_RATIO-min)/(max-min))*100;
+const p90=((P90_RATIO-min)/(max-min))*100;
 
-    // ===== MOVE INDICATOR =====
+blueBar.style.width=p20+"%";
+greenBar.style.left=p20+"%";
+greenBar.style.width=(p90-p20)+"%";
+redBar.style.left=p90+"%";
+redBar.style.width=(100-p90)+"%";
 
-    // Map ratio range roughly between 0.8 to 1.2
-	// ===== Update Scale Boundaries =====
-	let min = 0.8;
-	let max = 1.2;
+const clamped=Math.max(min,Math.min(max,ratio));
+const percent=((clamped-min)/(max-min))*100;
 
-	let p20Percent = ((P20_RATIO - min) / (max - min)) * 100;
-	let p90Percent = ((P90_RATIO - min) / (max - min)) * 100;
-
-	// Blue section
-	document.getElementById("blueBar").style.width = p20Percent + "%";
-
-	// Green section
-	document.getElementById("greenBar").style.left = p20Percent + "%";
-	document.getElementById("greenBar").style.width = (p90Percent - p20Percent) + "%";
-
-	// Red section
-	document.getElementById("redBar").style.left = p90Percent + "%";
-	document.getElementById("redBar").style.width = (100 - p90Percent) + "%";
-
-
-    let clampedRatio = Math.max(min, Math.min(max, ratio));
-    let percentage = ((clampedRatio - min) / (max - min)) * 100;
-
-    document.getElementById("performanceScale").style.display = "block";
-    document.getElementById("indicator").style.left = percentage + "%";
+performanceScale.style.display="block";
+indicator.style.left=percent+"%";
 }
 
 function validateLength() {
 
-    let input = document.getElementById("length");
-    let value = Number(input.value);
-    let error = document.getElementById("lengthError");
+    const input = document.getElementById("length");
+    const value = input.value;
 
-    if (value < 230 || value > 10700 || !value) {
-        input.style.border = "2px solid #DC3545";
-        error.style.display = "block";
-    } else {
+    // If empty → no error shown
+    if (value === "") {
+        document.getElementById("lengthError").style.display = "none";
         input.style.border = "1px solid #ccc";
-        error.style.display = "none";
+        updateCalculateButtonState();
+        return;
     }
+
+    const numericValue = Number(value);
+    const valid = numericValue >= 230 && numericValue <= 10700;
+
+    document.getElementById("lengthError").style.display =
+        valid ? "none" : "block";
+
+    input.style.border =
+        valid ? "1px solid #ccc" : "2px solid #DC3545";
 
     updateCalculateButtonState();
 }
 
 function validateDiameter() {
 
-    let input = document.getElementById("diameter");
-    let value = Number(input.value);
-    let error = document.getElementById("diameterError");
+    const input = document.getElementById("diameter");
+    const value = input.value;
 
-    if (value < 12 || value > 48 || !value) {
-        input.style.border = "2px solid #DC3545";
-        error.style.display = "block";
-    } else {
+    if (value === "") {
+        document.getElementById("diameterError").style.display = "none";
         input.style.border = "1px solid #ccc";
-        error.style.display = "none";
+        updateCalculateButtonState();
+        return;
     }
+
+    const numericValue = Number(value);
+    const valid = numericValue >= 12 && numericValue <= 48;
+
+    document.getElementById("diameterError").style.display =
+        valid ? "none" : "block";
+
+    input.style.border =
+        valid ? "1px solid #ccc" : "2px solid #DC3545";
 
     updateCalculateButtonState();
 }
 
+
 function updateCalculateButtonState() {
 
-    let length = Number(document.getElementById("length").value);
-    let diameter = Number(document.getElementById("diameter").value);
+    const lengthValue = document.getElementById("length").value;
+    const diameterValue = document.getElementById("diameter").value;
 
-    let lengthValid = length >= 230 && length <= 10700;
-    let diameterValid = diameter >= 12 && diameter <= 48;
+    const lengthValid =
+        lengthValue !== "" &&
+        Number(lengthValue) >= 230 &&
+        Number(lengthValue) <= 10700;
 
-    let button = document.getElementById("calculateBtn");
+    const diameterValid =
+        diameterValue !== "" &&
+        Number(diameterValue) >= 12 &&
+        Number(diameterValue) <= 48;
 
-    if (lengthValid && diameterValid) {
-        button.disabled = false;
-    } else {
-        button.disabled = true;
-    }
+    document.getElementById("calculateBtn").disabled =
+        !(lengthValid && diameterValid);
 }
 
+
+function updateEvaluateButtonState(){
+const actualValid=Number(actualDuration.value)>0;
+const shiftValid=shift.value!=="";
+const topoValid=topography.value!=="";
+evaluateBtn.disabled=!(actualValid&&shiftValid&&topoValid&&baseDuration!==null);
+}
 
 </script>
 
